@@ -5,6 +5,7 @@ category: work
 skills: [Neural networks, MATLAB, On-board deployment]
 cover: steps
 order: 2
+isDraft: false
 ---
 
 ## Problem

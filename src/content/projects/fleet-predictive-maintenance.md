@@ -5,6 +5,7 @@ category: work
 skills: [Python, Databricks, PySpark, SQL, Neural networks]
 cover: fleet
 order: 1
+isDraft: false
 ---
 
 ## Problem
