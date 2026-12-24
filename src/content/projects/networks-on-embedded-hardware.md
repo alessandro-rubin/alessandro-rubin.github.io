@@ -1,6 +1,7 @@
 ---
 title: Neural networks on constrained hardware
 summary: Diagnostic models that run on the vehicle, in real time and with little memory.
+category: work
 skills: [Neural networks, MATLAB, On-board deployment]
 cover: steps
 order: 2

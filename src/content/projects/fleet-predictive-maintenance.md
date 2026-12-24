@@ -1,6 +1,7 @@
 ---
 title: Predictive maintenance for a vehicle fleet
 summary: Telemetry from a vehicle fleet, used to spot vehicles that stop behaving as expected.
+category: work
 skills: [Python, Databricks, PySpark, SQL, Neural networks]
 cover: fleet
 order: 1

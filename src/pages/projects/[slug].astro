@@ -4,7 +4,7 @@ import { render } from "astro:content";
 import Cover from "../../components/Cover.astro";
 import Tags from "../../components/Tags.astro";
 import Base from "../../layouts/Base.astro";
-import { getProjects } from "../../lib/projects";
+import { categoryLabels, getProjects } from "../../lib/projects";
 import { site } from "../../lib/site";
 
 export async function getStaticPaths() {
@@ -28,6 +28,7 @@ const { Content } = await render(project);
   <article>
     <div class="top">
       <div class="wrap">
+        <p class="category">{categoryLabels[data.category]} project</p>
         <h1>{data.title}</h1>
         <p>{data.summary}</p>
       </div>
@@ -64,6 +65,11 @@ const { Content } = await render(project);
     margin-top: 1.5rem;
     font-size: 1.25rem;
     line-height: 1.4;
+  }
+
+  .top .category {
+    margin-block: 0 1rem;
+    font-weight: 600;
   }
 
   .columns {

@@ -2,10 +2,10 @@
 import Hero from "../components/Hero.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
-import { getProjects } from "../lib/projects";
+import { getProjectGroups } from "../lib/projects";
 import { site } from "../lib/site";
 
-const projects = await getProjects();
+const groups = await getProjectGroups();
 // Lowercase only the first letter, so that "AI" keeps its capitals.
 const role = site.role.charAt(0).toLowerCase() + site.role.slice(1);
 ---
@@ -13,16 +13,24 @@ const role = site.role.charAt(0).toLowerCase() + site.role.slice(1);
 <Base title={`${site.name}, ${role}`} description={site.pitch}>
   <Hero />
   <section id="projects" class="wrap">
-    <h2>Projects</h2>
     {
-      projects.length > 0 ? (
-        <ul>
-          {projects.map((project) => (
-            <ProjectCard project={project} />
-          ))}
-        </ul>
-      ) : (
-        <p>Project write-ups are on their way. Until then, see my GitHub profile below.</p>
+      groups.map(({ title, projects }) => (
+        <div class="group">
+          <h2>{title}</h2>
+          <ul>
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    {
+      groups.length === 0 && (
+        <>
+          <h2>Projects</h2>
+          <p>Project write-ups are on their way. Until then, see my GitHub profile below.</p>
+        </>
       )
     }
   </section>
@@ -59,6 +67,10 @@ const role = site.role.charAt(0).toLowerCase() + site.role.slice(1);
     margin-top: 2rem;
     padding: 0;
     list-style: none;
+  }
+
+  .group + .group {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
   }
 
   #projects > p {

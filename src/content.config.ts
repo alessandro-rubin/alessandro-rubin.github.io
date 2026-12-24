@@ -7,6 +7,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    category: z.enum(["work", "personal"]),
     skills: z.array(z.string()),
     cover: z.enum(["fleet", "window", "steps"]),
     repoUrl: z.url().optional(),
