@@ -41,6 +41,7 @@ Ask before adding a dependency.
 ```
 .github/workflows/deploy.yml   build and deploy on push to main
 public/favicon.svg
+public/preview.png             picture for shared links, the hero at 1200 x 630
 src/
   content.config.ts            schema for the projects collection
   content/projects/*.md        one file per project
