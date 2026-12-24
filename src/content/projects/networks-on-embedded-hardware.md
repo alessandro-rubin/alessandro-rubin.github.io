@@ -14,8 +14,8 @@ A model trained on a workstation can use as much memory and time as it needs. On
 
 ## Approach
 
-Diagnostic and prognostic models were developed and tested for vehicle powertrains and for satellite systems, including on-board deployment within real-time and memory limits.
+I develop and test diagnostic and prognostic models for vehicle powertrains and satellite systems, including their on-board deployment within real-time and memory limits.
 
 ## Outcome
 
-My algorithms are deployed in more than 3000 assets.
+My algorithms are deployed in more than 3000 assets, mostly vehicles.

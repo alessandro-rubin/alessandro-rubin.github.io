@@ -10,7 +10,7 @@ isDraft: false
 
 ## Problem
 
-Each vehicle or satellite records many signals, and across a fleet or a constellation that becomes a large volume of data. The task is to find the ones whose behavior is no longer normal, and to estimate the time of failure and the root cause of the problem.
+Each vehicle or satellite records many signals, and across a fleet or a constellation that becomes a large volume of data. The task is to find the vehicles or satellites whose behavior is no longer normal, and to estimate the time of failure and the root cause of the problem.
 
 ## Approach
 
