@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: "fleet" | "window" | "steps";
+  kind: "fleet" | "window" | "steps" | "network";
 }
 
 const { kind } = Astro.props;
@@ -23,6 +23,26 @@ const bars = Array.from({ length: 7 }, (_, i) => {
   const offset = (i - 3) * 20;
   return { x: 210 + i * 20, height: Math.sqrt(70 ** 2 - offset ** 2) };
 });
+
+// Network: users joined by their replies, one of whom draws most of them.
+const users = [
+  { cx: 60, cy: 60, r: 16 },
+  { cx: 60, cy: 180, r: 16 },
+  { cx: 125, cy: 120, r: 22 },
+  { cx: 225, cy: 120, r: 44, isHub: true },
+  { cx: 305, cy: 50, r: 16 },
+  { cx: 345, cy: 120, r: 22 },
+  { cx: 305, cy: 190, r: 16 },
+];
+const replies = [
+  [0, 2],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [3, 5],
+  [3, 6],
+  [4, 5],
+].map(([from, to]) => ({ from: users[from], to: users[to] }));
 ---
 
 <svg viewBox="0 0 400 240" aria-hidden="true">
@@ -52,6 +72,18 @@ const bars = Array.from({ length: 7 }, (_, i) => {
       </>
     )
   }
+  {
+    kind === "network" && (
+      <>
+        {replies.map(({ from, to }) => (
+          <line x1={from.cx} y1={from.cy} x2={to.cx} y2={to.cy} />
+        ))}
+        {users.map(({ cx, cy, r, isHub }) => (
+          <circle cx={cx} cy={cy} r={r} class:list={{ mark: isHub }} />
+        ))}
+      </>
+    )
+  }
 </svg>
 
 <style>
@@ -62,5 +94,10 @@ const bars = Array.from({ length: 7 }, (_, i) => {
 
   .mark {
     fill: var(--accent);
+  }
+
+  line {
+    stroke: var(--ink);
+    stroke-width: 8;
   }
 </style>
