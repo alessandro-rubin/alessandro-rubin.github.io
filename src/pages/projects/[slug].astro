@@ -92,6 +92,10 @@ const { Content } = await render(project);
     margin-top: 0;
   }
 
+  .body :global(p + p) {
+    margin-top: 1rem;
+  }
+
   .body > p:last-child {
     margin-top: 3rem;
   }
