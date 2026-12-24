@@ -1,0 +1,153 @@
+---
+import { createRandom, type Point } from "../../lib/drawing";
+
+// Three groups of users around their most active member, joined by replies.
+const random = createRandom(23);
+const groups = [
+  { x: 230, y: 200, spread: 150 },
+  { x: 575, y: 225, spread: 185 },
+  { x: 940, y: 195, spread: 165 },
+];
+
+const distance = ([ax, ay]: Point, [bx, by]: Point) => Math.hypot(ax - bx, ay - by);
+const scatter = () =>
+  Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+
+const users: Point[] = groups.map(({ x, y }) => [x, y]);
+const HUBS = users.length;
+for (let i = 0; i < 6000 && users.length < 130; i++) {
+  const { x, y, spread } = groups[Math.floor(random() * groups.length)];
+  const user: Point = [x + scatter() * spread * 0.62, y + scatter() * spread * 0.5];
+  const isInside = user[0] > 24 && user[0] < 1176 && user[1] > 24 && user[1] < 396;
+  if (isInside && users.every((other) => distance(user, other) > 27)) users.push(user);
+}
+
+// Everyone replies to two neighbors, and some also to the member at the center.
+const links = new Map<string, [from: number, to: number]>();
+const link = (from: number, to: number) => {
+  const key = [from, to].sort((a, b) => a - b).join("-");
+  if (!links.has(key)) links.set(key, [from, to]);
+};
+link(0, 1);
+link(2, 1);
+users.forEach((user, i) => {
+  const byDistance = users
+    .map((other, j) => ({ j, gap: distance(user, other) }))
+    .filter(({ j }) => j !== i)
+    .sort((a, b) => a.gap - b.gap);
+  if (i >= HUBS && random() < 0.42) link(i, byDistance.find(({ j }) => j < HUBS)!.j);
+  byDistance.slice(0, 2).forEach(({ j }) => link(i, j));
+});
+
+const pairs = [...links.values()];
+const circles = users.map(([x, y], i) => {
+  const degree = pairs.filter((pair) => pair.includes(i)).length;
+  return {
+    x: Math.round(x),
+    y: Math.round(y),
+    r: (3 + 1.5 * degree ** 0.85).toFixed(1),
+    isHub: i < HUBS,
+    // Some users are seen writing, each at a time of their own.
+    timing:
+      i >= HUBS && random() < 0.4
+        ? `--wait: ${(random() * 4).toFixed(1)}s; --seconds: ${(2.5 + random() * 2.5).toFixed(1)}s`
+        : undefined,
+  };
+});
+const lines = pairs.map(([from, to]) => ({ from: circles[from], to: circles[to] }));
+
+// Replies that travel along the lines. All those to a hub, and some others.
+const replies = lines
+  .filter(({ to }) => to.isHub || random() < 0.3)
+  .map(({ from, to }) => ({
+    from,
+    timing: [
+      `--dx: ${to.x - from.x}px`,
+      `--dy: ${to.y - from.y}px`,
+      `--wait: ${(random() * 3).toFixed(1)}s`,
+      `--seconds: ${(1.6 + random() * 1.6).toFixed(1)}s`,
+    ].join("; "),
+  }));
+---
+
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {
+    lines.map(({ from, to }) => (
+      <path class="trace link" d={`M${from.x} ${from.y}L${to.x} ${to.y}`} />
+    ))
+  }
+  <g class="replies">
+    {replies.map(({ from, timing }) => <circle cx={from.x} cy={from.y} r="4" style={timing} />)}
+  </g>
+  {
+    circles.map(({ x, y, r, isHub, timing }) => (
+      <circle
+        class:list={["user", { hub: isHub, writing: timing }]}
+        cx={x}
+        cy={y}
+        r={r}
+        style={timing}
+      />
+    ))
+  }
+</svg>
+
+<style>
+  .link {
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .user {
+    fill: var(--glass);
+    stroke: var(--trace);
+    stroke-width: 1.5;
+  }
+
+  .hub {
+    fill: var(--trace);
+  }
+
+  .replies {
+    fill: var(--text);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .replies {
+      opacity: var(--live, 0);
+      transition: opacity 0.4s;
+    }
+
+    .replies circle {
+      animation: reply var(--seconds) var(--wait) ease-in-out infinite backwards;
+      animation-play-state: var(--play, paused);
+    }
+
+    .writing {
+      animation: write var(--seconds) var(--wait) ease-in-out infinite;
+      animation-play-state: var(--play, paused);
+    }
+  }
+
+  @keyframes reply {
+    from {
+      transform: none;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(var(--dx), var(--dy));
+      opacity: 0;
+    }
+  }
+
+  @keyframes write {
+    50% {
+      fill: var(--trace);
+    }
+  }
+</style>

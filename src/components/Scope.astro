@@ -1,0 +1,81 @@
+---
+import { createRandom, range, toPath, type Point } from "../lib/drawing";
+
+// Three sensor channels with fading older sweeps behind them. At one moment
+// all of them burst: the fault a model has to notice.
+type Wave = [amplitude: number, period: number, phase: number];
+
+const FAULT = { start: 760, end: 850 };
+const channels: { baseline: number; waves: Wave[] }[] = [
+  { baseline: 95, waves: [[34, 200, 0], [6, 47, 1]] },
+  { baseline: 225, waves: [[22, 100, 0.6], [4, 31, 0]] },
+  { baseline: 325, waves: [[11, 50, 0], [3, 19, 2]] },
+];
+const random = createRandom(1);
+
+const drawings = channels.map(({ baseline, waves }) => {
+  const level = (x: number, age = 0) =>
+    waves.reduce(
+      (sum, [amplitude, period, phase]) =>
+        sum +
+        amplitude *
+          (1 + age * 0.05) *
+          Math.sin((2 * Math.PI * x) / period + phase + age * 0.13),
+      0,
+    );
+  const burst = (x: number) => {
+    const progress = (x - FAULT.start) / (FAULT.end - FAULT.start);
+    const envelope = Math.sqrt(Math.max(0, Math.sin(Math.PI * progress)));
+    const shake = 1.7 * Math.sin((2 * Math.PI * x) / 21) + random() - 0.5;
+    return envelope * waves[0][0] * shake;
+  };
+  const draw = (xs: number[], getLevel: (x: number) => number) =>
+    toPath(xs.map((x): Point => [x, baseline - getLevel(x)]));
+
+  return {
+    ghosts: range(1, 6)
+      .reverse()
+      .map((age) => ({
+        d: draw(range(0, 1200, 6), (x) => level(x, age)),
+        opacity: 0.5 - age * 0.07,
+      })),
+    before: draw(range(0, FAULT.start, 4), level),
+    fault: draw(range(FAULT.start, FAULT.end), (x) => level(x) + burst(x)),
+    after: draw(range(FAULT.end, 1202, 4), level),
+  };
+});
+---
+
+<svg
+  viewBox="0 0 1200 380"
+  preserveAspectRatio="xMaxYMid slice"
+  role="img"
+  aria-label="Three signals on a screen. At one moment all of them burst, drawn in yellow."
+>
+  {
+    drawings.map(({ ghosts, before, fault, after }) => (
+      <>
+        {ghosts.map(({ d, opacity }) => (
+          <path class="ghost" opacity={opacity.toFixed(2)} d={d} />
+        ))}
+        <path class="trace" d={before} />
+        <path class="trace" d={after} />
+        <path class="fault" d={fault} />
+      </>
+    ))
+  }
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+    min-height: 17rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: sweep 4.5s linear both;
+    }
+  }
+</style>

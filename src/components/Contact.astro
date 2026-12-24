@@ -1,0 +1,36 @@
+---
+import { site } from "../lib/site";
+---
+
+<section id="contact" class="plate">
+  <h2>Contact</h2>
+  <dl>
+    {
+      site.contacts.map(({ label, text, href }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <a href={href}>{text}</a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    font-size: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+</style>

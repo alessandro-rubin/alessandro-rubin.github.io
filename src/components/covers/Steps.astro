@@ -1,0 +1,63 @@
+---
+import { range, toPath, type Point } from "../../lib/drawing";
+
+// The same signals before and after they reach a small device: smooth on the
+// left, one value per tick on the right. Both halves repeat after PERIOD, so
+// the signals can keep flowing in.
+const PERIOD = 480;
+const MIDDLE = 300;
+const TICK = 20;
+
+const signals = range(0, 11)
+  .reverse()
+  .map((k) => {
+    const angle = (x: number) => (2 * Math.PI * x) / PERIOD;
+    const level = (x: number) =>
+      180 -
+      (92 - k * 13) * Math.sin(angle(x) + 0.4 + k * 0.16) -
+      (22 - k * 2) * Math.sin(3 * angle(x) + k * 0.3);
+    return {
+      opacity: (1 - k * 0.075).toFixed(2),
+      smooth: toPath(range(MIDDLE - PERIOD - 300, MIDDLE, 6).map((x): Point => [x, level(x)])),
+      stepped: toPath(
+        range(MIDDLE - PERIOD, 2 * MIDDLE - TICK, TICK).flatMap((x): Point[] => [
+          [x, level(x + TICK / 2)],
+          [x + TICK, level(x + TICK / 2)],
+        ]),
+      ),
+    };
+  });
+---
+
+<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg width="300" height="360" viewBox="0 0 300 360">
+    <g class="flow">
+      {signals.map(({ opacity, smooth }) => <path class="trace" opacity={opacity} d={smooth} />)}
+    </g>
+  </svg>
+  <svg x="300" width="300" height="360" viewBox="300 0 300 360">
+    <g class="flow ticking">
+      {signals.map(({ opacity, stepped }) => <path class="trace" opacity={opacity} d={stepped} />)}
+    </g>
+  </svg>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .flow {
+      animation: flow 12s linear infinite;
+      animation-play-state: var(--play, paused);
+    }
+
+    /* One jump per tick: PERIOD / TICK jumps in a cycle. */
+    .ticking {
+      animation-timing-function: steps(24);
+    }
+  }
+
+  @keyframes flow {
+    to {
+      transform: translateX(480px);
+    }
+  }
+</style>

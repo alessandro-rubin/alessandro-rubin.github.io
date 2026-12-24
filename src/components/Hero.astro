@@ -1,52 +1,106 @@
 ---
 import { site } from "../lib/site";
-import SignalBand from "./SignalBand.astro";
+import Phase from "./Phase.astro";
+import Scope from "./Scope.astro";
+import Spectrum from "./Spectrum.astro";
 ---
 
 <section>
-  <div class="wrap">
-    <h1>{site.name}</h1>
+  <div class="screen main">
     <div class="intro">
-      <p class="role">{site.role}</p>
-      <p>{site.pitch}</p>
+      <h1>{site.name}</h1>
+      <div>
+        <p class="role">{site.role}</p>
+        <p>{site.pitch}</p>
+      </div>
+    </div>
+    <Scope />
+  </div>
+  <div class="sides">
+    <div class="screen">
+      <Phase />
+      <span class="label">Phase</span>
+    </div>
+    <div class="screen">
+      <Spectrum />
+      <span class="label">Spectrum</span>
     </div>
   </div>
-  <SignalBand />
 </section>
 
 <style>
-  section {
-    background: var(--accent);
-    padding-bottom: clamp(2rem, 5vw, 4rem);
-  }
-
-  .wrap {
+  section,
+  .sides {
     display: grid;
-    gap: 1.5rem;
-    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+    gap: var(--gap);
   }
 
-  h1 {
-    font-size: clamp(3.25rem, 11vw, 8rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+  .main {
+    display: grid;
+    grid-template-rows: auto 1fr;
   }
 
   .intro {
-    max-width: 32rem;
+    display: grid;
+    gap: 1.25rem;
+    padding: var(--inset) var(--inset) 0;
+  }
+
+  h1 {
+    max-width: 6ch;
+    font-size: clamp(3.4rem, 9vw, 8.5rem);
+    line-height: 0.9;
+  }
+
+  p {
+    max-width: 30rem;
     font-size: 1.25rem;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .role {
-    margin-bottom: 0.4rem;
     font-weight: 600;
   }
 
+  .sides {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sides .screen {
+    min-height: 11rem;
+  }
+
+  .sides :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .label {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.85rem;
+    padding-inline: 0.3rem;
+    background: var(--glass);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
   @media (min-width: 60rem) {
-    .wrap {
-      grid-template-columns: 7fr 5fr;
-      align-items: end;
+    section {
+      grid-template-columns: 2fr 1fr;
+      min-height: min(calc(100svh - 4rem), 54rem);
+    }
+
+    .sides {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sides :global(svg) {
+      animation: sweep 2s 0.4s linear both;
     }
   }
 </style>

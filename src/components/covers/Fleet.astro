@@ -1,0 +1,64 @@
+---
+import { createRandom, range, toPath, type Point } from "../../lib/drawing";
+
+// One line per vehicle, each hiding part of the one behind it. One vehicle
+// stands out. The lines repeat after PERIOD, so they can scroll without end.
+const PERIOD = 600;
+const FLAGGED = 14;
+const random = createRandom(7);
+
+const between = (low: number, high: number) => low + random() * (high - low);
+const peak = (x: number, center: number, width: number, height: number) =>
+  height * Math.exp(-(((x - center) / width) ** 2));
+
+const vehicles = range(0, 23).map((i) => {
+  const isFlagged = i === FLAGGED;
+  const baseline = 78 + i * 11.5;
+  const bumps = range(1, 13).map(() => ({
+    center: between(45, PERIOD - 45),
+    width: between(9, 24),
+    height: between(4, 17),
+  }));
+  const level = (x: number) => {
+    const ripple = 1.4 * Math.sin((2 * Math.PI * 14 * x) / PERIOD + i);
+    const usual = bumps.reduce(
+      (sum, { center, width, height }) => sum + peak(x, center, width, height),
+      ripple,
+    );
+    return isFlagged
+      ? usual * 0.5 + peak(x, 372, 24, 86) + peak(x, 425, 15, 40)
+      : usual;
+  };
+  const points = range(0, 2 * PERIOD, 5).map(
+    (x): Point => [x, baseline - level(x % PERIOD)],
+  );
+  return { d: toPath(points), isFlagged, seconds: between(13, 21).toFixed(1) };
+});
+---
+
+<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {
+    vehicles.map(({ d, isFlagged, seconds }) => (
+      <path class={isFlagged ? "fault" : "trace"} style={`--seconds: ${seconds}s`} d={d} />
+    ))
+  }
+</svg>
+
+<style>
+  path {
+    fill: var(--glass);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      animation: scroll var(--seconds) linear infinite;
+      animation-play-state: var(--play, paused);
+    }
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translateX(-600px);
+    }
+  }
+</style>

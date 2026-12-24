@@ -1,0 +1,20 @@
+---
+interface Props {
+  skills: string[];
+}
+
+const { skills } = Astro.props;
+---
+
+<p>{skills.map((skill, i) => <>{i > 0 && ", "}<span>{skill}</span></>)}</p>
+
+<style>
+  p {
+    color: var(--muted);
+  }
+
+  /* Break the line between two skills, not inside one. */
+  span {
+    white-space: nowrap;
+  }
+</style>

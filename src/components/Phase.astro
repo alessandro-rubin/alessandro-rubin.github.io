@@ -1,0 +1,32 @@
+---
+import { range, toPath, type Point } from "../lib/drawing";
+
+// One signal plotted against another. The curve closes on itself, except for
+// one excursion: the fault.
+const FAULT = { center: (5 * Math.PI) / 6, width: 0.34 };
+
+const locate = (t: number, shift = 0, scale = 1): Point => [
+  200 + 122 * scale * Math.sin(2 * t + shift),
+  160 + 84 * scale * Math.sin(3 * t),
+];
+const draw = (shift: number) =>
+  toPath(range(0, 240).map((i) => locate((i / 240) * 2 * Math.PI, shift)));
+
+const ghosts = range(1, 6).map((age) => ({
+  d: draw(age * 0.035),
+  opacity: 0.6 - age * 0.08,
+}));
+const fault = toPath(
+  range(0, 140).map((i) => {
+    const t = FAULT.center + (i / 70 - 1) * FAULT.width;
+    const envelope = Math.sin((Math.PI * i) / 140) ** 2;
+    return locate(t, 0, 1 + envelope * (0.2 + 0.05 * Math.sin(i / 3)));
+  }),
+);
+---
+
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {ghosts.map(({ d, opacity }) => <path class="ghost" opacity={opacity.toFixed(2)} d={d} />)}
+  <path class="trace" d={draw(0)} />
+  <path class="fault" d={fault} />
+</svg>

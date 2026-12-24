@@ -1,10 +1,15 @@
 :root {
-  color-scheme: light;
-  --accent: #ffc400;
-  --ink: #000;
-  --muted: #4d4d4d;
-  --panel: #ededed;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
+  color-scheme: dark;
+  --room: #0a1112;
+  --glass: #0f1b1c;
+  --edge: #2a4142;
+  --grid: #1b2c2d;
+  --text: #e6eeea;
+  --muted: #9db4ae;
+  --trace: #7fd8c4;
+  --fault: #ffc400;
+  --gap: 0.625rem;
+  --inset: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 *,
@@ -20,8 +25,8 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
-  color: var(--ink);
+  background: var(--room);
+  color: var(--text);
   font: 400 1.125rem/1.55 "Jost Variable", Futura, "Century Gothic", sans-serif;
 }
 
@@ -38,10 +43,20 @@ dd {
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+h1 {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
 }
 
 svg {
@@ -50,23 +65,85 @@ svg {
 
 a {
   color: inherit;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 4px;
+  text-decoration-thickness: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--text);
   outline-offset: 4px;
 }
 
-.wrap {
-  max-width: 82rem;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+/* A plain panel for text. */
+.plate {
+  padding: var(--inset);
+  border: 1px solid var(--edge);
+  background: var(--glass);
+}
+
+/* An instrument screen: a grid behind the drawing, a ruler along the lower edge. */
+.screen {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px 0 / 4rem 4rem,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 -1px / 4rem 4rem,
+    var(--glass);
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--edge) 0 1px,
+    transparent 1px 0.8rem
+  );
+}
+
+/* Lines on a screen. Yellow is kept for the fault. */
+.trace,
+.ghost,
+.fault {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ghost {
+  stroke-width: 1;
+}
+
+.fault {
+  stroke: var(--fault);
+  stroke-width: 2.6;
+}
+
+/* Project drawings run while the pointer or the keyboard focus is on them.
+   They read --play and --live, and freeze where they are when it leaves. */
+.card:hover,
+.card:has(:focus-visible),
+.screen:hover {
+  --play: running;
+  --live: 1;
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

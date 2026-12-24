@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import Cover from "../../components/Cover.astro";
+import Skills from "../../components/Skills.astro";
 import Tags from "../../components/Tags.astro";
 import Base from "../../layouts/Base.astro";
 import { categoryLabels, getProjects } from "../../lib/projects";
@@ -26,56 +27,49 @@ const { Content } = await render(project);
 
 <Base title={`${data.title}, ${site.name}`} description={data.summary}>
   <article>
-    <div class="top">
-      <div class="wrap">
-        <p class="category">{categoryLabels[data.category]} project</p>
-        <h1>{data.title}</h1>
-        <p>{data.summary}</p>
-      </div>
+    <div class="plate top">
+      <p class="category">{categoryLabels[data.category]} project</p>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
     </div>
-    <div class="wrap columns">
-      <aside>
-        <Cover kind={data.cover} />
-        <p>{data.skills.join(", ")}</p>
-        {data.repoUrl && <a href={data.repoUrl}>Source code</a>}
-        <Tags isDraft={data.isDraft} isExercise={data.isExercise} />
-      </aside>
-      <div class="body">
-        <Content />
-        <p><a href="/#projects">All projects</a></p>
-      </div>
+    <Cover kind={data.cover} />
+    <aside class="plate">
+      <Skills skills={data.skills} />
+      {data.repoUrl && <a href={data.repoUrl}>Source code</a>}
+      <Tags isDraft={data.isDraft} isExercise={data.isExercise} />
+    </aside>
+    <div class="plate body">
+      <Content />
+      <p><a href="/#projects">All projects</a></p>
     </div>
   </article>
 </Base>
 
 <style>
+  article {
+    display: grid;
+    gap: var(--gap);
+  }
+
   .top {
-    background: var(--accent);
-    padding-block: clamp(2rem, 6vw, 5rem);
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
   }
 
   h1 {
-    max-width: 18ch;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 0.95;
+    font-size: clamp(2.5rem, 5.6vw, 5rem);
+    line-height: 0.98;
   }
 
   .top p {
     max-width: 36rem;
-    margin-top: 1.5rem;
     font-size: 1.25rem;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .top .category {
-    margin-block: 0 1rem;
-    font-weight: 600;
-  }
-
-  .columns {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(2.5rem, 6vw, 5rem);
+    color: var(--muted);
   }
 
   aside {
@@ -85,8 +79,8 @@ const { Content } = await render(project);
     justify-items: start;
   }
 
-  .body {
-    max-width: 38rem;
+  .body > :global(*) {
+    max-width: 40rem;
   }
 
   .body :global(h2) {
@@ -106,9 +100,21 @@ const { Content } = await render(project);
     margin-top: 3rem;
   }
 
-  @media (min-width: 48rem) {
-    .columns {
-      grid-template-columns: 5fr 7fr;
+  @media (min-width: 60rem) {
+    article {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    article > :global(*) {
+      grid-column: span 3;
+    }
+
+    article > aside {
+      grid-column: span 2;
+    }
+
+    article > .body {
+      grid-column: span 4;
     }
   }
 </style>

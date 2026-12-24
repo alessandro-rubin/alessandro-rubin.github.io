@@ -1,103 +1,32 @@
 ---
+import Fleet from "./covers/Fleet.astro";
+import Network from "./covers/Network.astro";
+import Steps from "./covers/Steps.astro";
+
+// Every drawing is still at first and runs while --play is "running".
+// The rule that sets it is in global.css.
+const drawings = { fleet: Fleet, steps: Steps, network: Network };
+
 interface Props {
-  kind: "fleet" | "window" | "steps" | "network";
+  kind: keyof typeof drawings;
 }
 
-const { kind } = Astro.props;
-
-// Fleet: a grid of vehicles, one of which stands out.
-const vehicles = Array.from({ length: 24 }, (_, i) => ({
-  cx: 50 + (i % 6) * 60,
-  cy: 45 + Math.floor(i / 6) * 50,
-  isFlagged: i === 15,
-}));
-
-// Window: a wave with the decisive interval highlighted.
-const waves = Array.from({ length: 8 }, (_, i) => ({
-  x: 40 + i * 40,
-  sweep: (i + 1) % 2,
-}));
-
-// Steps: a half circle, then the same shape rebuilt from bars.
-const bars = Array.from({ length: 7 }, (_, i) => {
-  const offset = (i - 3) * 20;
-  return { x: 210 + i * 20, height: Math.sqrt(70 ** 2 - offset ** 2) };
-});
-
-// Network: users joined by their replies, one of whom draws most of them.
-const users = [
-  { cx: 60, cy: 60, r: 16 },
-  { cx: 60, cy: 180, r: 16 },
-  { cx: 125, cy: 120, r: 22 },
-  { cx: 225, cy: 120, r: 44, isHub: true },
-  { cx: 305, cy: 50, r: 16 },
-  { cx: 345, cy: 120, r: 22 },
-  { cx: 305, cy: 190, r: 16 },
-];
-const replies = [
-  [0, 2],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-  [3, 5],
-  [3, 6],
-  [4, 5],
-].map(([from, to]) => ({ from: users[from], to: users[to] }));
+const Drawing = drawings[Astro.props.kind];
 ---
 
-<svg viewBox="0 0 400 240" aria-hidden="true">
-  {
-    kind === "fleet" &&
-      vehicles.map(({ cx, cy, isFlagged }) => (
-        <circle cx={cx} cy={cy} r={isFlagged ? 25 : 14} class:list={{ mark: isFlagged }} />
-      ))
-  }
-  {
-    kind === "window" && (
-      <>
-        <rect class="mark" x="200" y="0" width="80" height="240" />
-        {waves.map(({ x, sweep }) => (
-          <path d={`M${x} 120a20 ${x >= 200 && x < 280 ? 70 : 30} 0 0 ${sweep} 40 0z`} />
-        ))}
-      </>
-    )
-  }
-  {
-    kind === "steps" && (
-      <>
-        <path d="M50 155a70 70 0 0 1 140 0z" />
-        {bars.map(({ x, height }) => (
-          <rect class="mark" x={x} y={155 - height} width="20.5" height={height} />
-        ))}
-      </>
-    )
-  }
-  {
-    kind === "network" && (
-      <>
-        {replies.map(({ from, to }) => (
-          <line x1={from.cx} y1={from.cy} x2={to.cx} y2={to.cy} />
-        ))}
-        {users.map(({ cx, cy, r, isHub }) => (
-          <circle cx={cx} cy={cy} r={r} class:list={{ mark: isHub }} />
-        ))}
-      </>
-    )
-  }
-</svg>
+<div class="screen">
+  <Drawing />
+</div>
 
 <style>
-  svg {
+  div {
+    min-height: clamp(14rem, 27vw, 25rem);
+  }
+
+  div > :global(svg) {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    background: var(--panel);
-  }
-
-  .mark {
-    fill: var(--accent);
-  }
-
-  line {
-    stroke: var(--ink);
-    stroke-width: 8;
+    height: 100%;
   }
 </style>

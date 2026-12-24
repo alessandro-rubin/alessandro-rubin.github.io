@@ -1,0 +1,44 @@
+---
+import { createRandom, range } from "../lib/drawing";
+
+// A tidy series of peaks, and one that does not belong: the fault.
+const FAULT = new Map([
+  [36, 96],
+  [37, 188],
+  [38, 104],
+]);
+const random = createRandom(4);
+
+const bars = range(0, 55).map((i) => {
+  const harmonics = range(0, 5).reduce(
+    (sum, k) => sum + 210 * 0.72 ** k * Math.exp(-(((i - 5 - 9 * k) / 0.9) ** 2)),
+    0,
+  );
+  const height = FAULT.get(i) ?? 14 + 10 * random() + harmonics;
+  return { x: 8 + i * 7, height: Math.round(height), isFault: FAULT.has(i) };
+});
+---
+
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {
+    bars.map(({ x, height, isFault }) => (
+      <rect
+        class:list={{ odd: isFault }}
+        x={x}
+        y={290 - height}
+        width="4.6"
+        height={height}
+      />
+    ))
+  }
+</svg>
+
+<style>
+  rect {
+    fill: var(--trace);
+  }
+
+  .odd {
+    fill: var(--fault);
+  }
+</style>

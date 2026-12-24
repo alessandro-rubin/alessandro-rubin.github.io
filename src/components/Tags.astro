@@ -12,13 +12,13 @@ const { isDraft, isExercise } = Astro.props;
 
 <style>
   span {
+    justify-self: start;
     padding: 0.1rem 0.6rem;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--muted);
     font-size: 1rem;
   }
 
   .draft {
-    background: var(--accent);
-    border-color: var(--accent);
+    border-style: dashed;
   }
 </style>
