@@ -46,12 +46,18 @@ src/
   content/projects/*.md        one file per project
   lib/site.ts                  name, role, pitch, contact links
   lib/projects.ts              loads projects, filters drafts, sorts and groups them
-  layouts/Base.astro           html shell, meta tags, navigation, contact footer
+  lib/drawing.ts               seeded random numbers and SVG paths for the drawings
+  layouts/Base.astro           html shell, meta tags, navigation, footer
   components/
-    Hero.astro                 name, role, pitch
-    SignalBand.astro           generated SVG in the hero
-    ProjectCard.astro          one row in the project list
-    Cover.astro                generated SVG cover for each project
+    Hero.astro                 name, role, pitch and the three hero screens
+    Scope.astro                hero screen: three signals and the fault
+    Phase.astro                hero screen: one signal against another
+    Spectrum.astro             hero screen: peaks, one of them out of place
+    ProjectCard.astro          one panel in the project list
+    Cover.astro                screen that shows the drawing of a project
+    covers/*.astro             one generated, animated SVG per cover
+    Contact.astro              contact panel
+    Skills.astro               list of skills on one line
     Tags.astro                 "Exercise" and "Draft" labels
   pages/
     index.astro                hero, projects, about
@@ -68,11 +74,11 @@ Front matter fields, validated in `src/content.config.ts`:
 
 | Field        | Meaning                                                  |
 | ------------ | -------------------------------------------------------- |
-| `title`      | Plain statement of the topic                             |
+| `title`      | Plain statement of the topic, or the package name if it is published |
 | `summary`    | One or two sentences, shown in the list                  |
 | `category`   | `work` or `personal`; decides the group in the list      |
 | `skills`     | List of tools and methods                                |
-| `cover`      | `fleet`, `window`, `steps` or `network`; add new ones in `Cover.astro` and in the schema |
+| `cover`      | `fleet`, `steps` or `network`; add new ones in `covers/`, `Cover.astro` and the schema |
 | `repoUrl`    | Optional link to public source code                      |
 | `isExercise` | `true` for learning projects; shows an "Exercise" label  |
 | `isDraft`    | Defaults to `true`; set `false` to publish               |
@@ -103,19 +109,32 @@ Alessandro asks for it.
 
 ## Design
 
-Bauhaus poster, with one idea behind it: regular signals and the fault that
-breaks the pattern. In the hero, three sensor channels are drawn as half
-circles, and all of them jump at the same moment.
+Control room: a dark wall of instrument screens, with one idea behind it:
+regular signals and the fault that breaks the pattern. In the hero, three
+sensor channels burst at the same moment, and the phase plot and the spectrum
+next to them show the same fault.
 
-- One accent color, yellow `#ffc400`, plus black, white and the grey panel.
-  Use the CSS variables, not literal values.
-- Yellow is for surfaces and shapes, never for text on white (poor contrast).
-- Large type, thick black rules, wide margins, 5/7 column grid on desktop.
-- Artwork is geometric SVG generated in components, in the same vocabulary of
-  circles, half circles and bars. No stock images, no icon sets.
-- Avoid rounded cards, shadows, gradients and entrance animations.
-- Light theme only.
+- Colors are CSS variables in `global.css`. Use them, not literal values.
+- Yellow (`--fault`) is only for the fault. Everything else is drawn in
+  `--trace`, with text in `--text` and `--muted`.
+- Content sits in panels with thin borders: `.plate` for text, `.screen` for
+  drawings (grid behind, ruler along the lower edge).
+- Large headings in light weights of Jost.
+- Drawings are geometric SVG generated in components from a fixed seed, so
+  that every build gives the same picture. No stock images, no icon sets.
+- The drawings are not real data, and the footer says so. Keep that line.
+- Avoid rounded corners, shadows and decorative gradients.
+- Dark theme only.
 - Raster images, if any, go through the Astro `<Image />` component.
+
+Motion, in CSS only and off under `prefers-reduced-motion`:
+
+- The hero screens sweep in once, in under five seconds.
+- A cover is still until the pointer or the keyboard focus is on its card. It
+  then runs in a loop without jumps, and freezes in place on leaving. Covers
+  read `--play` and `--live`, set in `global.css`.
+- The motion shows what the project is about: telemetry that streams, a signal
+  that arrives in steps, replies that travel between users.
 
 ## Code conventions
 
