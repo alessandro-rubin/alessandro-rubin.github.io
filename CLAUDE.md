@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Personal portfolio site of Alessandro Rubin, data scientist and machine
-learning engineer (Python, MATLAB, predictive maintenance, time series).
+Personal portfolio site of Alessandro Rubin, data scientist and AI engineer
+(Python, Databricks, predictive maintenance, time series).
 Static site built with Astro, published on GitHub Pages.
 
 - GitHub user: `alessandro-rubin`
@@ -45,7 +45,7 @@ src/
   content.config.ts            schema for the projects collection
   content/projects/*.md        one file per project
   lib/site.ts                  name, role, pitch, contact links
-  lib/projects.ts              loads projects, filters drafts, sorts by order
+  lib/projects.ts              loads projects, filters drafts, sorts and groups them
   layouts/Base.astro           html shell, meta tags, navigation, contact footer
   components/
     Hero.astro                 name, role, pitch
@@ -70,12 +70,16 @@ Front matter fields, validated in `src/content.config.ts`:
 | ------------ | -------------------------------------------------------- |
 | `title`      | Plain statement of the topic                             |
 | `summary`    | One or two sentences, shown in the list                  |
+| `category`   | `work` or `personal`; decides the group in the list      |
 | `skills`     | List of tools and methods                                |
-| `cover`      | `fleet`, `window` or `steps`; add new ones in `Cover.astro` |
+| `cover`      | `fleet`, `window`, `steps` or `network`; add new ones in `Cover.astro` and in the schema |
 | `repoUrl`    | Optional link to public source code                      |
 | `isExercise` | `true` for learning projects; shows an "Exercise" label  |
 | `isDraft`    | Defaults to `true`; set `false` to publish               |
-| `order`      | Position in the list, ascending                          |
+| `order`      | Position within its category, ascending                  |
+
+The home page lists work projects first, then personal ones. A category with
+no visible projects is left out. Never file a personal project under `work`.
 
 The body follows Problem, Approach, Outcome.
 
@@ -91,8 +95,10 @@ Alessandro asks for it.
   screenshots of internal tools. Redrawn diagrams are fine.
 - Never invent results, numbers, employers, credentials or testimonials. If a
   fact is missing, leave a line starting with "To write:" and ask.
-- The current project texts and the About section are first drafts written by
-  Claude. Alessandro still has to confirm them.
+- Alessandro reviewed the About section and the two texts about professional
+  work (fleet, constrained hardware) in December 2026. Do not add claims to
+  them without asking. Any other text written by Claude is a draft until
+  Alessandro confirms it.
 - Site text is in English: short sentences, plain verbs, sentence case.
 
 ## Design
