@@ -1,0 +1,24 @@
+---
+interface Props {
+  isDraft: boolean;
+  isExercise: boolean;
+}
+
+const { isDraft, isExercise } = Astro.props;
+---
+
+{isExercise && <span>Exercise</span>}
+{isDraft && <span class="draft">Draft, hidden from the public site</span>}
+
+<style>
+  span {
+    padding: 0.1rem 0.6rem;
+    border: 2px solid var(--ink);
+    font-size: 1rem;
+  }
+
+  .draft {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

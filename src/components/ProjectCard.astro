@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Cover from "./Cover.astro";
+import Tags from "./Tags.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<li>
+  <Cover kind={data.cover} />
+  <div>
+    <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <p class="skills">{data.skills.join(", ")}</p>
+    <Tags isDraft={data.isDraft} isExercise={data.isExercise} />
+  </div>
+</li>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    padding-block: 2rem;
+    border-top: 4px solid var(--ink);
+  }
+
+  li > div {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  h3 {
+    font-size: clamp(1.625rem, 3.6vw, 2.5rem);
+  }
+
+  h3 a {
+    text-decoration-color: transparent;
+  }
+
+  /* Make the whole row clickable while keeping one link for screen readers. */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h3 a {
+    text-decoration-color: currentColor;
+  }
+
+  p {
+    max-width: 36rem;
+  }
+
+  .skills {
+    color: var(--muted);
+  }
+
+  @media (min-width: 48rem) {
+    li {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Cover from "../../components/Cover.astro";
+import Tags from "../../components/Tags.astro";
+import Base from "../../layouts/Base.astro";
+import { getProjects } from "../../lib/projects";
+import { site } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<Base title={`${data.title}, ${site.name}`} description={data.summary}>
+  <article>
+    <div class="top">
+      <div class="wrap">
+        <h1>{data.title}</h1>
+        <p>{data.summary}</p>
+      </div>
+    </div>
+    <div class="wrap columns">
+      <aside>
+        <Cover kind={data.cover} />
+        <p>{data.skills.join(", ")}</p>
+        {data.repoUrl && <a href={data.repoUrl}>Source code</a>}
+        <Tags isDraft={data.isDraft} isExercise={data.isExercise} />
+      </aside>
+      <div class="body">
+        <Content />
+        <p><a href="/#projects">All projects</a></p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .top {
+    background: var(--accent);
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .top p {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .columns {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  aside {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .body {
+    max-width: 38rem;
+  }
+
+  .body :global(h2) {
+    margin-block: 2.5rem 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .body > p:last-child {
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 48rem) {
+    .columns {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

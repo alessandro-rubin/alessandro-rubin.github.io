@@ -1,0 +1,66 @@
+---
+interface Props {
+  kind: "fleet" | "window" | "steps";
+}
+
+const { kind } = Astro.props;
+
+// Fleet: a grid of vehicles, one of which stands out.
+const vehicles = Array.from({ length: 24 }, (_, i) => ({
+  cx: 50 + (i % 6) * 60,
+  cy: 45 + Math.floor(i / 6) * 50,
+  isFlagged: i === 15,
+}));
+
+// Window: a wave with the decisive interval highlighted.
+const waves = Array.from({ length: 8 }, (_, i) => ({
+  x: 40 + i * 40,
+  sweep: (i + 1) % 2,
+}));
+
+// Steps: a half circle, then the same shape rebuilt from bars.
+const bars = Array.from({ length: 7 }, (_, i) => {
+  const offset = (i - 3) * 20;
+  return { x: 210 + i * 20, height: Math.sqrt(70 ** 2 - offset ** 2) };
+});
+---
+
+<svg viewBox="0 0 400 240" aria-hidden="true">
+  {
+    kind === "fleet" &&
+      vehicles.map(({ cx, cy, isFlagged }) => (
+        <circle cx={cx} cy={cy} r={isFlagged ? 25 : 14} class:list={{ mark: isFlagged }} />
+      ))
+  }
+  {
+    kind === "window" && (
+      <>
+        <rect class="mark" x="200" y="0" width="80" height="240" />
+        {waves.map(({ x, sweep }) => (
+          <path d={`M${x} 120a20 ${x >= 200 && x < 280 ? 70 : 30} 0 0 ${sweep} 40 0z`} />
+        ))}
+      </>
+    )
+  }
+  {
+    kind === "steps" && (
+      <>
+        <path d="M50 155a70 70 0 0 1 140 0z" />
+        {bars.map(({ x, height }) => (
+          <rect class="mark" x={x} y={155 - height} width="20.5" height={height} />
+        ))}
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    background: var(--panel);
+  }
+
+  .mark {
+    fill: var(--accent);
+  }
+</style>
