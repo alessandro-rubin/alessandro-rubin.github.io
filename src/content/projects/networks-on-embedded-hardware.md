@@ -17,4 +17,4 @@ Diagnostic and prognostic models were developed and tested for vehicle powertrai
 
 ## Outcome
 
-This is an ongoing part of my work: I develop and test these models for use on board vehicles and satellites.
+My algorithms are deployed in more than 3000 assets.

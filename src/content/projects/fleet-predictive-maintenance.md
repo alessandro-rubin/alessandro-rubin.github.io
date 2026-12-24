@@ -1,6 +1,6 @@
 ---
-title: Predictive maintenance for a vehicle fleet
-summary: Telemetry from a vehicle fleet, used to spot vehicles that stop behaving as expected.
+title: Predictive maintenance for vehicle fleets and satellite constellations
+summary: Telemetry, maintenance records and engineering knowledge, used to spot anomalies before they lead to failures.
 category: work
 skills: [Python, Databricks, PySpark, SQL, Neural networks]
 cover: fleet
@@ -9,16 +9,16 @@ order: 1
 
 ## Problem
 
-Each vehicle records many signals, and across a fleet that becomes a large volume of data. The task is to find the vehicles whose behavior is no longer normal.
+Each vehicle or satellite records many signals, and across a fleet or a constellation that becomes a large volume of data. The task is to find the ones whose behavior is no longer normal, and to estimate the time of failure and the root cause of the problem.
 
 ## Approach
 
-Models estimate the value a signal should have, and the estimate is compared with the value measured on the vehicle. A large difference between the two points to an anomaly. The models include neural networks and autoencoders, and were developed with powertrain engineers who know the physics behind the signals.
+I use various machine learning and deep learning approaches.
 
-On Databricks, the telemetry is analyzed together with maintenance records and warranty claims to support product and business decisions.
+The work relies on large-scale datasets. On Databricks, I analyze telemetry from across the fleet together with maintenance records and warranty claims, to support product and business decisions.
+
+I also developed a tool that validates my algorithms automatically.
 
 ## Outcome
 
-An internal framework that validates diagnostic algorithms automatically shortened validation time across the team. Changes to the local data infrastructure reduced storage requirements.
-
-To write: figures that can be shared publicly.
+The validation tool shortened validation time across the team. Changes to the local data infrastructure reduced storage requirements.
