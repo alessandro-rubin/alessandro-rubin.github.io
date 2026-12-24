@@ -1,10 +1,11 @@
 ---
-title: Posting habits and social networks on Reddit
+title: subreddit-lens
 summary: A Python package that shows when the users of a subreddit are active and who replies to whom.
 category: personal
 skills: [Python, DuckDB, NetworkX, Kernel density estimation, MCP]
 cover: network
 repoUrl: https://github.com/alessandro-rubin/subreddit-lens
+isDraft: false
 order: 1
 ---
 
