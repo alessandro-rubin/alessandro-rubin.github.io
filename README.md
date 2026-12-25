@@ -1,6 +1,7 @@
 # alessandro-rubin.github.io
 
-Personal site built with Astro and published on GitHub Pages.
+Personal site built with Astro and published on GitHub Pages:
+<https://alessandro-rubin.github.io/>
 
 ## Commands
 
