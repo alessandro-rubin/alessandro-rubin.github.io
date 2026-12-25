@@ -58,6 +58,7 @@ src/
     Cover.astro                screen that shows the drawing of a project
     covers/*.astro             one generated, animated SVG per cover
     Contact.astro              contact panel
+    Logo.astro                 the letter A as a fault in a signal; same drawing in favicon.svg
     Skills.astro               list of skills on one line
     Tags.astro                 "Exercise" and "Draft" labels
   pages/

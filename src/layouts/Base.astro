@@ -2,6 +2,7 @@
 import "@fontsource-variable/jost";
 import "../styles/global.css";
 import Contact from "../components/Contact.astro";
+import Logo from "../components/Logo.astro";
 import { site } from "../lib/site";
 
 interface Props {
@@ -41,7 +42,7 @@ const preview = new URL("/preview.png", Astro.site);
   <body>
     <header>
       <nav aria-label="Main">
-        <a class="home" href="/">{site.name}</a>
+        <a class="home" href="/"><Logo />{site.name}</a>
         <a href="/#projects">Projects</a>
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
@@ -67,6 +68,7 @@ const preview = new URL("/preview.png", Astro.site);
   nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0 1.5rem;
     padding: 0.25rem 0.75rem 0;
   }
@@ -81,6 +83,9 @@ const preview = new URL("/preview.png", Astro.site);
   }
 
   .home {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin-right: auto;
   }
 
