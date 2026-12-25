@@ -50,14 +50,14 @@ src/
   lib/drawing.ts               seeded random numbers and SVG paths for the drawings
   layouts/Base.astro           html shell, meta tags, navigation, footer
   components/
-    Hero.astro                 name, role, pitch and the three hero screens
+    Hero.astro                 name, role, pitch, contact links and the three hero screens
     Scope.astro                hero screen: three signals and the fault
     Phase.astro                hero screen: one signal against another
     Spectrum.astro             hero screen: peaks, one of them out of place
     ProjectCard.astro          one panel in the project list
     Cover.astro                screen that shows the drawing of a project
     covers/*.astro             one generated, animated SVG per cover
-    Contact.astro              contact panel
+    Contact.astro              contact panel, on every page but the home page
     Skills.astro               list of skills on one line
     Tags.astro                 "Exercise" and "Draft" labels
   pages/

@@ -3,7 +3,7 @@ export const site = {
   role: "Data scientist and AI engineer",
   pitch:
     "I turn large volumes of sensor data into models that notice when a machine stops behaving as expected.",
-  // Each entry becomes a link in the contact section.
+  // Each entry becomes a link in the hero and in the contact panel of the other pages.
   contacts: [
     {
       label: "GitHub",

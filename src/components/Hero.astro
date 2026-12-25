@@ -13,6 +13,15 @@ import Spectrum from "./Spectrum.astro";
         <p class="role">{site.role}</p>
         <p>{site.pitch}</p>
       </div>
+      <ul aria-label="Contact">
+        {
+          site.contacts.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
     <Scope />
   </div>
@@ -60,6 +69,27 @@ import Spectrum from "./Spectrum.astro";
 
   .role {
     font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--trace);
+    background: var(--glass);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--trace);
+    color: var(--room);
   }
 
   .sides {
