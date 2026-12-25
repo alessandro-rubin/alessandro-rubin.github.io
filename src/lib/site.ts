@@ -15,5 +15,10 @@ export const site = {
       text: "linkedin.com/in/alessandro-rubin-820241151",
       href: "https://linkedin.com/in/alessandro-rubin-820241151",
     },
+    {
+      label: "Email",
+      text: "alessandro.rubin.3@gmail.com",
+      href: "mailto:alessandro.rubin.3@gmail.com",
+    },
   ],
 };
