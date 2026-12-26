@@ -6,7 +6,7 @@ import { getProjectGroups } from "../lib/projects";
 import { site } from "../lib/site";
 
 const groups = await getProjectGroups();
-// Lowercase only the first letter, so that "AI" keeps its capitals.
+// Lowercase only the first letter, so that acronyms keep their capitals.
 const role = site.role.charAt(0).toLowerCase() + site.role.slice(1);
 ---
 
