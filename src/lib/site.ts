@@ -1,6 +1,6 @@
 export const site = {
   name: "Alessandro Rubin",
-  role: "Data scientist for industrial applications",
+  role: "Data scientist and AI engineer for industrial applications",
   pitch:
     "I work on predictive maintenance, anomaly detection and fault identification at scale, using telemetry from vehicles and satellites.",
   // Each entry becomes a link in the hero and in the contact panel of the other pages.
