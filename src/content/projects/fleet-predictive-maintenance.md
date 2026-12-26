@@ -16,10 +16,10 @@ Each vehicle or satellite records many signals, and across a fleet or a constell
 
 I use various machine learning and deep learning approaches.
 
-The work relies on large-scale datasets. On Databricks, I analyze telemetry from across the fleet together with maintenance records and warranty claims, to support product and business decisions.
+The telemetry from the fleet is on the scale of billions of samples. On Databricks, I analyze it together with maintenance records and warranty claims, to support product and business decisions.
 
 I also developed a tool that validates my algorithms automatically.
 
 ## Outcome
 
-My work revealed failures that were not covered before. The validation tool greatly shortened validation time and model iteration across the team.
+My algorithms are deployed on thousands of vehicles, and my work revealed failures that were not covered before. The validation tool greatly shortened validation time and model iteration across the team.
