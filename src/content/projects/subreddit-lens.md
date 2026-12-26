@@ -21,7 +21,7 @@ Posting habits are estimated with a kernel density that wraps around midnight. U
 
 The data can be explored from Python, from the command line or with SQL. A read-only MCP server lets an AI assistant answer questions about it.
 
-I chose the algorithms and outlined the structure of the package. Claude, an AI assistant, did the software engineering and the MCP integration.
+I chose the algorithms and outlined the structure of the package.
 
 ## Outcome
 
