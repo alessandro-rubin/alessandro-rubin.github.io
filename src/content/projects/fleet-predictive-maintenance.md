@@ -22,4 +22,4 @@ I also developed a tool that validates my algorithms automatically.
 
 ## Outcome
 
-The validation tool shortened validation time across the team. Changes to the local data infrastructure reduced storage requirements.
+My work revealed failures that were not covered before. The validation tool greatly shortened validation time and model iteration across the team.
