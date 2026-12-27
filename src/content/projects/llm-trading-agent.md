@@ -29,4 +29,4 @@ When a position closes, its profit or loss marks the recommendation as right or 
 
 The pipeline runs end to end on an Alpaca paper account, from the market scan to the closed trade. Automated tests cover the parsing of the answers, the matching of the legs, the risk checks and the feedback loop.
 
-To write: number of closed trades so far, and what the tracked accuracy shows.
+The agent is still under testing, so there are no accuracy results to report yet.
