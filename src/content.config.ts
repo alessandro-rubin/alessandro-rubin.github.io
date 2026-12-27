@@ -9,7 +9,7 @@ const projects = defineCollection({
     summary: z.string(),
     category: z.enum(["work", "personal"]),
     skills: z.array(z.string()),
-    cover: z.enum(["fleet", "steps", "network"]),
+    cover: z.enum(["fleet", "steps", "network", "payoff"]),
     repoUrl: z.url().optional(),
     isExercise: z.boolean().default(false),
     // Drafts appear in dev and in "npm run build:drafts", never in production.
