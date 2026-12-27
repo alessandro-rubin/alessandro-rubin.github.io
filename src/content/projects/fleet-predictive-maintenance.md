@@ -10,16 +10,14 @@ isDraft: false
 
 ## Problem
 
-A single vehicle or satellite records many signals, and a whole fleet produces billions of samples. Somewhere in that data are the signs that a machine no longer behaves as it should. The task is to catch those signs, trace the root cause and estimate when the failure will happen.
+Each vehicle or satellite produces multivariate time series, and at fleet level the telemetry reaches billions of samples. The problem breaks down into three tasks: anomaly detection, root cause identification and time-to-failure estimation.
 
 ## Approach
 
-I work on Databricks, where I bring the telemetry together with maintenance records and warranty claims. On this data I build models with both machine learning and deep learning, and the same analysis supports product and business decisions.
+I develop diagnostic and prognostic models with both machine learning and deep learning methods. On Databricks, I analyze the telemetry jointly with maintenance records and warranty claims, to support product and business decisions.
 
-To check the algorithms, I built a tool that validates them automatically.
+I also developed a tool that automates the validation of the algorithms.
 
 ## Outcome
 
-My algorithms are deployed on thousands of vehicles, and the work has revealed failures that were not covered before.
-
-The validation tool has helped the whole team: validation takes far less time, and models can be iterated much faster.
+My algorithms are deployed on thousands of vehicles, and the work has revealed failures that were not covered before. The validation tool greatly shortened validation time and model iteration across the team.
