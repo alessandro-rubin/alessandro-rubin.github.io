@@ -18,6 +18,8 @@ Confirmed failures are few, and maintenance records and warranty claims are nois
 
 I develop diagnostic and prognostic models with machine learning and deep learning. With so few reliable labels, most of them are unsupervised. They account for operating conditions and configuration, to separate faults from normal variation.
 
+Anomaly detection is residual-based. Autoencoders and neural networks, including autoregressive models, estimate the expected value of each signal, and calibrated thresholds on the residuals flag anomalies.
+
 On Databricks, I analyze the telemetry jointly with maintenance records and warranty claims, to support product and business decisions. I also developed a tool that automates the validation of the algorithms.
 
 ## Outcome
