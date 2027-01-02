@@ -3,7 +3,7 @@ title: LLM agent for simulated options trading
 summary: An agent that proposes options trades on a paper account, and feeds the outcome of past trades back into its prompts.
 category: personal
 skills: [Python, LLM agents, MCP, FastAPI, SQLite, Streamlit]
-cover: payoff
+cover: forecast
 repoUrl: https://github.com/alessandro-rubin/magpie
 isDraft: true
 order: 2

@@ -1,0 +1,109 @@
+---
+import { createRandom, range, toPath, type Point } from "../../lib/drawing";
+
+// A price up to today, the paths it may take until expiry, and how the paths
+// are spread at the end. The three lines across are the strikes. A narrow
+// screen cuts off the past, not the spread.
+const TODAY = 210;
+const EXPIRY = 470;
+const STEP = 5;
+const PATHS = 46;
+const BIN = 14;
+const random = createRandom(52);
+
+const gauss = () =>
+  Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+
+const walk = (from: number, to: number, start: number, size: number) => {
+  let y = start;
+  return range(from, to, STEP).map((x, i): Point => {
+    if (i > 0) y += gauss() * size;
+    return [x, y];
+  });
+};
+
+// Move the past so that it ends at the middle of the screen today.
+const past = walk(-10, TODAY, 0, 6);
+const shift = 180 - past[past.length - 1][1];
+const price = toPath(past.map(([x, y]): Point => [x, y + shift]));
+
+const futures = range(1, PATHS).map(() => walk(TODAY, EXPIRY, 180, 7));
+const paths = futures.map((points) => ({
+  d: toPath(points),
+  timing: `--wait: ${(-random() * 5).toFixed(1)}s; --seconds: ${(3.5 + random() * 2.5).toFixed(1)}s`,
+}));
+
+const ends = futures.map((points) => points[points.length - 1][1]);
+const bars = range(5, 355, BIN)
+  .map((y) => ({ y, count: ends.filter((end) => end >= y && end < y + BIN).length }))
+  .filter(({ count }) => count > 0);
+const strikes = [180 - 52, 180, 180 + 52];
+---
+
+<svg viewBox="0 0 600 360" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  {strikes.map((y) => <path class="strike" d={`M${TODAY} ${y}H600`} />)}
+  {paths.map(({ d }) => <path class="trace path" d={d} />)}
+  <g class="pulses">
+    {paths.map(({ d, timing }) => <path class="pulse" pathLength="100" style={timing} d={d} />)}
+  </g>
+  {bars.map(({ y, count }) => (
+    <rect class="bar" x={EXPIRY + 8} y={y + 1.5} width={count * 12} height={BIN - 3} />
+  ))}
+  <path class="trace price" d={price} />
+  <circle class="today" cx={TODAY} cy="180" r="4.5" />
+</svg>
+
+<style>
+  .strike {
+    stroke: var(--muted);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+  }
+
+  .path {
+    stroke-width: 1;
+    opacity: 0.3;
+  }
+
+  .price {
+    stroke-width: 2.4;
+  }
+
+  .today,
+  .bar {
+    fill: var(--trace);
+  }
+
+  .bar {
+    opacity: 0.55;
+  }
+
+  .pulse {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-dasharray: 5 95;
+  }
+
+  .pulses {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pulses {
+      opacity: var(--live, 0);
+      transition: opacity 0.4s;
+    }
+
+    .pulse {
+      animation: advance var(--seconds) var(--wait) linear infinite;
+      animation-play-state: var(--play, paused);
+    }
+  }
+
+  @keyframes advance {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+</style>

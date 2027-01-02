@@ -1,12 +1,12 @@
 ---
 import Fleet from "./covers/Fleet.astro";
+import Forecast from "./covers/Forecast.astro";
 import Network from "./covers/Network.astro";
-import Payoff from "./covers/Payoff.astro";
 import Steps from "./covers/Steps.astro";
 
 // Every drawing is still at first and runs while --play is "running".
 // The rule that sets it is in global.css.
-const drawings = { fleet: Fleet, steps: Steps, network: Network, payoff: Payoff };
+const drawings = { fleet: Fleet, steps: Steps, network: Network, forecast: Forecast };
 
 interface Props {
   kind: keyof typeof drawings;
