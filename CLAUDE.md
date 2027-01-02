@@ -106,7 +106,8 @@ Alessandro asks for it.
   work (fleet, constrained hardware) in December 2026. Do not add claims to
   them without asking. Any other text written by Claude is a draft until
   Alessandro confirms it.
-- Site text is in English: short sentences, plain verbs, sentence case.
+- Site text is in English: professional, technical vocabulary, short sentences,
+  sentence case.
 
 ## Design
 
