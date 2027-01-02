@@ -79,7 +79,7 @@ Front matter fields, validated in `src/content.config.ts`:
 | `summary`    | One or two sentences, shown in the list                  |
 | `category`   | `work` or `personal`; decides the group in the list      |
 | `skills`     | List of tools and methods                                |
-| `cover`      | `fleet`, `steps`, `network` or `forecast`; add new ones in `covers/`, `Cover.astro` and the schema |
+| `cover`      | `fleet`, `partitions`, `steps`, `network` or `forecast`; add new ones in `covers/`, `Cover.astro` and the schema |
 | `repoUrl`    | Optional link to public source code                      |
 | `isExercise` | `true` for learning projects; shows an "Exercise" label  |
 | `isDraft`    | Defaults to `true`; set `false` to publish               |
@@ -136,8 +136,8 @@ Motion, in CSS only and off under `prefers-reduced-motion`:
   then runs in a loop without jumps, and freezes in place on leaving. Covers
   read `--play` and `--live`, set in `global.css`.
 - The motion shows what the project is about: telemetry that streams, a signal
-  that arrives in steps, replies that travel between users, prices that
-  move towards expiry.
+  that arrives in steps, records sorted into partitions, replies that travel
+  between users, prices that move towards expiry.
 
 ## Code conventions
 

@@ -1,0 +1,105 @@
+---
+import { createRandom, range } from "../../lib/drawing";
+
+// Records of many vehicles arrive mixed on the left. They cross a gate and
+// are written to one lane per vehicle on the right. One record does not pass
+// the quality check and stays at the gate.
+const LANES = 12;
+const GATE = 300;
+const REJECTED = 7;
+const random = createRandom(31);
+
+const center = (lane: number) => 24 + lane * 27;
+
+// Every lane takes its records from a source line picked at random.
+const sources = range(0, LANES - 1);
+for (let i = sources.length - 1; i > 0; i--) {
+  const j = Math.floor(random() * (i + 1));
+  [sources[i], sources[j]] = [sources[j], sources[i]];
+}
+
+// Each pattern of dashes repeats after its own total length, given as --cycle,
+// so the records can keep flowing in.
+const lanes = sources.map((source, lane) => {
+  const records = range(1, 5).flatMap(() => [
+    Math.round(3 + random() * 9),
+    Math.round(14 + random() * 40),
+  ]);
+  const cycle = records.reduce((sum, length) => sum + length, 0);
+  return {
+    y: center(lane),
+    wire: `M-20 ${center(source)}H60C190 ${center(source)} 170 ${center(lane)} ${GATE} ${center(lane)}`,
+    records: records.join(" "),
+    timing: `--cycle: ${-cycle}px; --seconds: ${(cycle / 42).toFixed(1)}s`,
+    start: Math.round(random() * 40),
+  };
+});
+---
+
+<svg viewBox="0 0 600 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {
+    lanes.map(({ y, wire, records, timing, start }) => (
+      <>
+        <path class="trace wire" d={wire} />
+        <path class="record" stroke-dasharray={records} style={timing} d={wire} />
+        <svg x={GATE} width={600 - GATE} height="345" viewBox={`${GATE} 0 ${600 - GATE} 345`}>
+          <path class="block" d={`M${GATE - 60 + start} ${y}H660`} />
+        </svg>
+      </>
+    ))
+  }
+  <path class="trace" d={`M${GATE} 0V345`} />
+  <rect class="rejected" x={GATE - 16} y={center(REJECTED) - 6} width="12" height="12" />
+</svg>
+
+<style>
+  .wire {
+    stroke-width: 1;
+    opacity: 0.35;
+  }
+
+  .record,
+  .block {
+    fill: none;
+    stroke: var(--trace);
+  }
+
+  .record {
+    stroke-width: 5;
+  }
+
+  .block {
+    stroke-width: 15;
+    stroke-dasharray: 34 4;
+    opacity: 0.55;
+  }
+
+  .rejected {
+    fill: var(--fault);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .record {
+      animation: arrive var(--seconds) linear infinite;
+      animation-play-state: var(--play, paused);
+    }
+
+    .block {
+      animation: store 2.4s linear infinite;
+      animation-play-state: var(--play, paused);
+    }
+  }
+
+  @keyframes arrive {
+    to {
+      stroke-dashoffset: var(--cycle);
+    }
+  }
+
+  /* One block and the gap after it. */
+  @keyframes store {
+    to {
+      stroke-dashoffset: -38px;
+    }
+  }
+</style>

@@ -4,7 +4,7 @@ summary: Diagnostic and prognostic models that run on board vehicles and satelli
 category: work
 skills: [Neural networks, MATLAB, Embedded Coder, On-board deployment]
 cover: steps
-order: 2
+order: 3
 isDraft: false
 ---
 
